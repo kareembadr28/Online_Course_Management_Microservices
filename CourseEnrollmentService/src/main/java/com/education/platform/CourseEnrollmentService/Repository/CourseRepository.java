@@ -13,23 +13,26 @@ public interface CourseRepository extends JpaRepository<Course,Long> {
 
     List<Course> findByCategoryName(String categoryName);
 
-    @Query("select c from Course c where c.publisher.username = :username")
-    List<Course> findByPublisherUsername(@Param("username") String username);
+
+    @Query("select c from Course c where c.publisherId = :publisherId")
+    List<Course> findByPublisherId(@Param("publisherId") Long publisherId);
 
     List<Course> findByReleaseDateAfter(LocalDate date);
 
     List<Course> findByReleaseDateBetween(LocalDate startDate, LocalDate endDate);
 
-    @Query("select c from Course c where size(c.enrollments) > :minStudents")
-    List<Course> findByMinEnrollments(@Param("minStudents") int minStudents);
+    @Query("select c from Course c join c.enrollmentIds e group by c having count(e) > :minStudents")
+    List<Course> findByMinEnrollments(@Param("minStudents") long minStudents);
 
-    List<Course>findByMark(double mark);
+    List<Course> findByMark(double mark);
 
     List<Course> findByMarkGreaterThan(double mark);
 
     List<Course> findByMarkLessThan(double mark);
 
     List<Course> findByMarkBetween(double minMark, double maxMark);
+
+
 
 
 

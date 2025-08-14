@@ -1,12 +1,14 @@
 package com.education.platform.CourseEnrollmentService.Service;
 
 
+import com.education.platform.CourseEnrollmentService.Exceptions.AdminNotFoundException;
 import com.education.platform.CourseEnrollmentService.Exceptions.CourseNotFoundException;
 import com.education.platform.CourseEnrollmentService.Model.Course;
 import com.education.platform.CourseEnrollmentService.Repository.CourseRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -15,10 +17,13 @@ import java.util.List;
 public class CourseService {
 
     private final CourseRepository courseRepository;
+    private final WebClient webClient;
+
 
     @Autowired
-    public CourseService(CourseRepository courseRepository) {
+    public CourseService(CourseRepository courseRepository,WebClient webClient) {
         this.courseRepository = courseRepository;
+        this.webClient=webClient;
     }
 
     public List<Course> getAllCourses() {
@@ -35,7 +40,18 @@ public class CourseService {
     }
 
     public List<Course> getCoursesByPublisherUsername(String username) {
-        return courseRepository.findByPublisherUsername(username);
+        String serviceUrl = "http://user-service/api/admins/" + username;
+        Long publishId= webClient.get()
+                .uri(serviceUrl)
+                .retrieve()
+                .bodyToMono(Long.class)
+                .block();
+
+        if (publishId == null) {
+            throw new AdminNotFoundException("Admin not found in UserService");
+        }
+
+        return courseRepository.findByPublisherId(publishId);
     }
 
     public List<Course> getCoursesReleasedAfter(LocalDate date) {

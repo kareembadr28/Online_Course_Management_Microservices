@@ -74,9 +74,9 @@ public class CourseController {
         existingCourse.setTitle(updatedCourse.getTitle());
         existingCourse.setDescription(updatedCourse.getDescription());
         existingCourse.setCategory(updatedCourse.getCategory());
-        existingCourse.setPublisher(updatedCourse.getPublisher());
+        existingCourse.setPublisherId(updatedCourse.getPublisherId());
         existingCourse.setReleaseDate(updatedCourse.getReleaseDate());
-        existingCourse.setEnrollments(updatedCourse.getEnrollments());
+        existingCourse.setEnrollmentIds(updatedCourse.getEnrollmentIds());
 
         Course savedCourse = courseService.saveCourse(existingCourse);
         return ResponseEntity.ok(savedCourse);

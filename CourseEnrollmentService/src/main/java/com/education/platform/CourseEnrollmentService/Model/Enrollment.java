@@ -22,10 +22,8 @@ public class Enrollment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "student_id", nullable = false)
-    @JsonBackReference("student-enrollments")
-    private Student student;
+    private Long studentId;
+
 
     @ManyToOne
     @JoinColumn(name = "course_id", nullable = false)

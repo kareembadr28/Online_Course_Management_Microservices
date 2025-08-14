@@ -23,13 +23,13 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment,Long> {
     List<Enrollment> findByStudentIdAndTerm(Long studentId, SemesterTermEnum term);
 
     @Query("SELECT e FROM Enrollment e " +
-            "WHERE e.student.id = :studentId " +
+            "WHERE e.studentId = :studentId " +
             "AND FUNCTION('YEAR', e.enrolledAt) = :year")
-    List<Enrollment> findByStudentAndYear(@Param("studentId") Long studentId, @Param("year") int year);
+    List<Enrollment> findByStudentIDAndYear(@Param("studentId") Long studentId, @Param("year") int year);
 
-    @Query("select count(e) from Enrollment e where e.student.id = :studentId")
+    @Query("select count(e) from Enrollment e where e.studentId = :studentId")
     long countEnrollmentsByStudentId(@Param("studentId") Long studentId);
 
-    @Query("select count(distinct e.student.id) from Enrollment e where e.course.id = :courseId")
+    @Query("select count(distinct studentId) from Enrollment e where e.course.id = :courseId")
     long countDistinctStudentsEnrolledInCourse(@Param("courseId") Long courseId);
 }

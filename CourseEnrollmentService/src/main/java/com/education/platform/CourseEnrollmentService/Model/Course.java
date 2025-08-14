@@ -26,32 +26,14 @@ public class Course {
     @JsonBackReference("category-courses")
     private Category category;
 
-    @ManyToOne
-    @JoinColumn(name = "publisher_Id",nullable = false)
-    @JsonBackReference("admin-courses")
-    private Admin publisher;
+    private Long publisherId;
 
-    @OneToMany(mappedBy = "course")
-    @JsonManagedReference("course-enrollments")
-    private List<Enrollment>enrollments=new ArrayList<>();
+    @ElementCollection
+    private List<Long> enrollmentIds = new ArrayList<>();
 
-    @OneToMany(mappedBy = "course")
-    @JsonManagedReference("course-reviews")
-    private List<Review>reviews=new ArrayList<>();
+    @ElementCollection
+    private List<Long> reviewIds = new ArrayList<>();
 
-    @OneToMany(mappedBy = "course")
-    @JsonManagedReference("course-grades")
-    private List<Grade>grades=new ArrayList<>();
-
-//    @Override
-//    public String toString() {
-//        return "Course{" +
-//                "id=" + id +
-//                ", title='" + title + '\'' +
-//                ", description='" + description + '\'' +
-//                ", release_date=" + releaseDate +
-//                ", category=" + (category != null ? category.getName() : "null") +
-//                ", publisher=" + (publisher != null ? publisher.getUsername() : "null") +
-//                '}';
-//    }
+    @ElementCollection
+    private List<Long> gradeIds = new ArrayList<>();
 }

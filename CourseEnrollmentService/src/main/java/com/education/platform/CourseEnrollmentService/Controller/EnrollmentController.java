@@ -37,7 +37,7 @@ public class EnrollmentController {
     @PutMapping("/{id}")
     public ResponseEntity<Enrollment> updateEnrollment(@PathVariable Long id, @RequestBody Enrollment updatedEnrollment) {
         Enrollment existing = enrollmentService.getEnrollmentById(id);
-        existing.setStudent(updatedEnrollment.getStudent());
+        existing.setStudentId(updatedEnrollment.getStudentId());
         existing.setCourse(updatedEnrollment.getCourse());
         existing.setTerm(updatedEnrollment.getTerm());
         existing.setStatus(updatedEnrollment.getStatus());
